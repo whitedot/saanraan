@@ -1,0 +1,108 @@
+.member-profile-menu {
+    display: inline-block;
+    position: relative;
+}
+
+.member-profile-menu > summary {
+    color: var(--sr-text, var(--text-strong, #242424));
+    cursor: pointer;
+    display: inline-flex;
+    font-weight: 700;
+    list-style: none;
+}
+
+.member-profile-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.member-profile-menu-dropdown {
+    background: var(--sr-surface, #fff);
+    border: 1px solid var(--sr-border, #d9e0ea);
+    border-radius: 8px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, .16);
+    display: grid;
+    gap: 2px;
+    left: 0;
+    min-width: 9rem;
+    padding: 6px;
+    position: absolute;
+    top: calc(100% + 6px);
+    z-index: 30;
+}
+
+.member-profile-menu-item {
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    color: var(--sr-text, var(--text-strong, #242424));
+    display: block;
+    font: inherit;
+    padding: 8px 10px;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.member-profile-menu-item:hover,
+.member-profile-menu-item:focus {
+    background: var(--sr-surface-muted, #f5f7fb);
+    color: var(--sr-text, var(--text-strong, #242424));
+}
+
+.member-profile-menu-form {
+    margin: 0;
+}
+
+.member-profile-image.member-profile-image-fallback {
+    align-items: center;
+    aspect-ratio: 1 / 1;
+    background: var(--sr-member-avatar-bg, #4f46e5);
+    border-color: transparent;
+    box-sizing: border-box;
+    color: var(--color-white, #fff);
+    display: inline-flex;
+    flex: 0 0 var(--member-profile-image-size, 2rem);
+    font-size: clamp(0.625rem, calc(var(--member-profile-image-size, 32px) * 0.375), 1.25rem);
+    font-weight: var(--font-weight-bold, 700);
+    height: var(--member-profile-image-size, 2rem);
+    justify-content: center;
+    line-height: 1;
+    overflow: hidden;
+    width: var(--member-profile-image-size, 2rem);
+}
+
+.member-profile-image.member-avatar-color-0 { --sr-member-avatar-bg: #b91c1c; }
+.member-profile-image.member-avatar-color-1 { --sr-member-avatar-bg: #c2410c; }
+.member-profile-image.member-avatar-color-2 { --sr-member-avatar-bg: #a16207; }
+.member-profile-image.member-avatar-color-3 { --sr-member-avatar-bg: #4d7c0f; }
+.member-profile-image.member-avatar-color-4 { --sr-member-avatar-bg: #047857; }
+.member-profile-image.member-avatar-color-5 { --sr-member-avatar-bg: #0f766e; }
+.member-profile-image.member-avatar-color-6 { --sr-member-avatar-bg: #0369a1; }
+.member-profile-image.member-avatar-color-7 { --sr-member-avatar-bg: #1d4ed8; }
+.member-profile-image.member-avatar-color-8 { --sr-member-avatar-bg: #4f46e5; }
+.member-profile-image.member-avatar-color-9 { --sr-member-avatar-bg: #7e22ce; }
+.member-profile-image.member-avatar-color-10 { --sr-member-avatar-bg: #be185d; }
+.member-profile-image.member-avatar-color-11 { --sr-member-avatar-bg: #9f1239; }
+
+.member-profile-image {
+    height: var(--member-profile-image-size, 2rem);
+    width: var(--member-profile-image-size, 2rem);
+}
+
+.member-profile-image.member-profile-image-size-small {
+    --member-profile-image-size: 1.5rem;
+}
+
+.member-profile-image.member-profile-image-size-medium {
+    --member-profile-image-size: 2rem;
+}
+
+.member-profile-image.member-profile-image-size-large {
+    --member-profile-image-size: 2.5rem;
+}
+
+/* Closed popovers must stay hidden despite the component's display:grid rule. */
+.member-profile-menu-dropdown[popover]:not(:popover-open) {
+    display: none;
+}

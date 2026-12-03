@@ -1,0 +1,241 @@
+/*
+ * Saanraan public module layer.
+ * Owns the initial public screen styles only.
+ */
+
+.public-home {
+    align-self: stretch;
+    background: transparent;
+    color: var(--sr-text, var(--text-strong, #000));
+    display: grid;
+    place-items: center;
+    padding: 0 clamp(16px, 4vw, 48px);
+    width: 100%;
+}
+
+.sr-site-home {
+    background: var(--sr-surface, var(--color-card, #fff));
+}
+
+.public-home-editorial {
+    align-self: stretch;
+    display: grid;
+    isolation: isolate;
+    place-items: center;
+    margin: 0 auto;
+    position: relative;
+    text-align: center;
+    width: min(88rem, 100%);
+}
+
+.public-home-particle-canvas {
+    height: 100%;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity .9s cubic-bezier(.22, 1, .36, 1);
+    width: 100%;
+    z-index: 0;
+}
+
+.public-home-heading {
+    display: grid;
+    justify-items: center;
+    max-width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.public-home-title {
+    animation: public-home-title-reveal 1.8s cubic-bezier(.22, 1, .36, 1) .12s both;
+    color: var(--sr-text, var(--text-strong, #000));
+    font-size: clamp(5rem, 18vw, 14rem);
+    font-weight: 800;
+    letter-spacing: -.065em;
+    line-height: .9;
+    margin: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    position: relative;
+    will-change: filter, opacity;
+}
+
+.public-home-editorial.is-public-home-particles-ready .public-home-title {
+    animation: none;
+    filter: none;
+    opacity: 0;
+    transition: opacity 1.25s ease-in-out;
+}
+
+.public-home-editorial.is-public-home-particles-ready .public-home-particle-canvas {
+    opacity: 1;
+}
+
+.public-home-editorial.is-public-home-particles-complete .public-home-title {
+    opacity: 1;
+}
+
+.public-home-tagline {
+    color: var(--sr-muted-strong, var(--sr-text, var(--text-strong, #000)));
+    font-size: clamp(.85rem, 1.2vw, 1.1rem);
+    font-weight: 500;
+    letter-spacing: .3em;
+    line-height: 1;
+    margin: clamp(1.25rem, 3vh, 2rem) 0 0;
+    padding-left: .3em;
+    white-space: nowrap;
+}
+
+.public-home-tagline-character {
+    animation:
+        public-home-tagline-character-reveal .75s cubic-bezier(.22, 1, .36, 1) both,
+        public-home-tagline-character-bounce 2.6s ease-in-out infinite;
+    animation-delay: 1.75s, 2.65s;
+    display: inline-block;
+    will-change: filter, opacity, transform;
+}
+
+.public-home-tagline-character:nth-child(2) {
+    animation-delay: 1.86s, 2.76s;
+}
+
+.public-home-tagline-character:nth-child(3) {
+    animation-delay: 1.97s, 2.87s;
+}
+
+.public-home-tagline-character:nth-child(4) {
+    animation-delay: 2.08s, 2.98s;
+}
+
+.public-home-tagline-character:nth-child(5) {
+    animation-delay: 2.19s, 3.09s;
+}
+
+.public-home-tagline-character:nth-child(6) {
+    animation-delay: 2.3s, 3.2s;
+}
+
+.public-home-tagline-character:nth-child(7) {
+    animation-delay: 2.41s, 3.31s;
+}
+
+.public-home-tagline-character:nth-child(8) {
+    animation-delay: 2.52s, 3.42s;
+}
+
+.public-home-editorial.is-public-home-particles-ready .public-home-tagline-character {
+    animation: none;
+    filter: blur(6px);
+    opacity: 0;
+}
+
+.public-home-editorial.is-public-home-particles-complete .public-home-tagline-character {
+    animation:
+        public-home-tagline-character-reveal .75s cubic-bezier(.22, 1, .36, 1) both,
+        public-home-tagline-character-bounce 2.6s ease-in-out infinite;
+    animation-delay: .25s, 1.15s;
+}
+
+.public-home-editorial.is-public-home-particles-complete .public-home-tagline-character:nth-child(2) {
+    animation-delay: .36s, 1.26s;
+}
+
+.public-home-editorial.is-public-home-particles-complete .public-home-tagline-character:nth-child(3) {
+    animation-delay: .47s, 1.37s;
+}
+
+.public-home-editorial.is-public-home-particles-complete .public-home-tagline-character:nth-child(4) {
+    animation-delay: .58s, 1.48s;
+}
+
+.public-home-editorial.is-public-home-particles-complete .public-home-tagline-character:nth-child(5) {
+    animation-delay: .69s, 1.59s;
+}
+
+.public-home-editorial.is-public-home-particles-complete .public-home-tagline-character:nth-child(6) {
+    animation-delay: .8s, 1.7s;
+}
+
+.public-home-editorial.is-public-home-particles-complete .public-home-tagline-character:nth-child(7) {
+    animation-delay: .91s, 1.81s;
+}
+
+.public-home-editorial.is-public-home-particles-complete .public-home-tagline-character:nth-child(8) {
+    animation-delay: 1.02s, 1.92s;
+}
+
+.public-home-tagline-space {
+    width: .45em;
+}
+
+@keyframes public-home-title-reveal {
+    from {
+        filter: blur(12px);
+        opacity: 0;
+    }
+
+    to {
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+
+@keyframes public-home-tagline-character-reveal {
+    from {
+        filter: blur(6px);
+        opacity: 0;
+    }
+
+    to {
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+
+@keyframes public-home-tagline-character-bounce {
+    0%,
+    35%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    8% {
+        transform: translateY(-.28em) scale(.96, 1.04);
+    }
+
+    16% {
+        transform: translateY(0) scale(1.04, .96);
+    }
+
+    24% {
+        transform: translateY(-.09em) scale(.99, 1.01);
+    }
+}
+
+@media (max-width: 767px) {
+    .public-home-title {
+        font-size: clamp(4rem, 17vw, 5.5rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .public-home-title {
+        animation: none;
+        will-change: auto;
+    }
+
+    .public-home-tagline-character {
+        animation: none;
+        will-change: auto;
+    }
+
+    .public-home-particle-canvas {
+        display: none;
+    }
+}
+
+.public-home-explore { position: absolute; bottom: 8%; left: 20px; right: 20px; z-index: 1; display: grid; justify-items: center; gap: 12px; }
+.public-home-explore > p { color: var(--sr-muted); font-size: 14px; margin: 0; }
+.public-home-explore .sr-site-menu-list-depth-1 { justify-content: center; flex-wrap: wrap; gap: 20px; }
+.public-home-explore .sr-site-menu a { color: var(--sr-text); font-size: 14px; }

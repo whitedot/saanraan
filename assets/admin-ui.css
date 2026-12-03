@@ -1,0 +1,24 @@
+/*
+ * Saanraan admin UI layer.
+ * Loaded after modules/admin/assets/tokens.css and modules/admin/assets/common.css, before modules/admin/assets/admin.css.
+ * Owns reusable admin workflow combinations inside .admin-ui-scope.
+ * Do not style admin shell chrome or module-specific admin screens here.
+ */
+
+.admin-ui-scope {
+    --admin-ui-surface: var(--color-card);
+    --admin-ui-surface-soft: var(--color-default-100);
+    --admin-ui-border: var(--color-default-300);
+    --admin-ui-text: var(--text-strong);
+    --admin-ui-muted: var(--text-muted);
+}
+
+.admin-ui-scope .admin-ui-filter {
+    align-items: end;
+    background: var(--admin-ui-surface-soft);
+    border: 1px solid var(--admin-ui-border);
+    display: grid;
+    gap: calc(var(--spacing) * 3);
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    padding: calc(var(--spacing) * 3);
+}

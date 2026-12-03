@@ -1,0 +1,35 @@
+.sr-banner {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 20px;
+    border: 0;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.sr-banner a {
+    display: grid;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.sr-banner img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.sr-banner strong,
+.sr-banner span {
+    display: block;
+}
+
+.sr-banner strong {
+    color: var(--sr-text, var(--color-default-900));
+    font-weight: 700;
+}
+
+.sr-banner span {
+    color: var(--sr-muted, var(--color-default-600));
+}

@@ -1,0 +1,149 @@
+.logo-manager-current-grid {
+    display: grid;
+    gap: calc(var(--spacing) * 3);
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.logo-manager-current-item {
+    border: 1px solid var(--color-default-300);
+    border-radius: var(--radius);
+    display: grid;
+    gap: calc(var(--spacing) * 2);
+    grid-template-rows: auto auto auto auto 1fr auto;
+    min-height: 9rem;
+    padding: calc(var(--spacing) * 4);
+}
+
+.logo-manager-current-item img {
+    max-height: 3rem;
+    max-width: 10rem;
+    object-fit: contain;
+}
+
+.logo-manager-current-item small,
+.logo-manager-empty {
+    color: var(--text-muted);
+}
+
+.logo-manager-current-action {
+    align-self: end;
+    justify-self: end;
+}
+
+.logo-manager-thumb {
+    background: var(--color-default-100);
+    border: 1px solid var(--color-default-300);
+    border-radius: var(--radius-sm);
+    display: inline-block;
+    height: 2.5rem;
+    max-width: 7rem;
+    object-fit: contain;
+    padding: .25rem;
+    vertical-align: middle;
+    width: auto;
+}
+
+.admin-table-break .logo-manager-thumb {
+    margin-right: .5rem;
+}
+
+.logo-manager-row-flags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin-left: .375rem;
+    vertical-align: middle;
+}
+
+.logo-manager-icon-preview-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+    margin-top: .5rem;
+}
+
+.logo-manager-icon-preview {
+    align-items: center;
+    color: var(--text-muted);
+    display: inline-flex;
+    gap: .25rem;
+    min-height: 1.5rem;
+}
+
+.logo-manager-icon-preview img {
+    background: var(--color-default-100);
+    border: 1px solid var(--color-default-300);
+    border-radius: var(--radius-sm);
+    height: 1.5rem;
+    object-fit: contain;
+    padding: .125rem;
+    width: 1.5rem;
+}
+
+.logo-manager-icon-size-grid {
+    display: grid;
+    gap: .5rem .75rem;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.modal-body .form-row > .form-field.logo-manager-icon-size-grid {
+    align-items: start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.logo-manager-icon-size-grid > .form-check {
+    width: 100%;
+}
+
+.logo-manager-select-cell {
+    text-align: center;
+    width: 1%;
+}
+
+.logo-manager-usage-grid {
+    border: 1px solid var(--color-default-300);
+    border-radius: var(--radius);
+    display: grid;
+    gap: 0;
+    grid-template-columns: minmax(7rem, 1fr) repeat(2, minmax(5rem, auto));
+    overflow: hidden;
+}
+
+.logo-manager-usage-grid-heading,
+.logo-manager-usage-provider,
+.logo-manager-usage-choice {
+    align-items: center;
+    border-bottom: 1px solid var(--color-default-200);
+    display: flex;
+    min-height: 2.5rem;
+    padding: .5rem .75rem;
+}
+
+.logo-manager-usage-grid-heading {
+    background: var(--color-default-100);
+    color: var(--text-strong);
+    font-weight: 700;
+}
+
+.logo-manager-usage-provider {
+    color: var(--text-strong);
+    font-weight: 600;
+}
+
+.logo-manager-usage-choice {
+    border-left: 1px solid var(--color-default-200);
+    margin: 0;
+}
+
+.logo-manager-usage-grid > :nth-last-child(-n + 3) {
+    border-bottom: 0;
+}
+
+.logo-manager-assets-table {
+    min-width: 62rem;
+}
+
+.logo-manager-assignments-table {
+    min-width: 72rem;
+}

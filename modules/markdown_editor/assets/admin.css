@@ -1,0 +1,662 @@
+.markdown-editor-settings-form {
+    --sr-text: var(--color-body-color);
+    --sr-muted: var(--text-muted);
+    --sr-muted-strong: var(--color-default-700);
+    --sr-surface: var(--color-card);
+    --sr-surface-soft: var(--color-default-50);
+    --sr-surface-muted: var(--color-default-100);
+    --sr-border: var(--color-default-300);
+    --sr-border-soft: var(--color-default-200);
+    --sr-info: var(--color-info);
+    --sr-success: var(--color-success);
+    --sr-warning: var(--color-warning);
+    --sr-danger: var(--color-danger);
+    max-width: none;
+}
+
+.markdown-editor-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 304px;
+    grid-template-rows: 68vh;
+    align-items: stretch;
+    column-gap: 14px;
+    row-gap: 0;
+    min-width: 0;
+}
+
+.markdown-editor-live-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.markdown-editor-inspector-toolbar,
+.markdown-editor-render-pane > header,
+.markdown-editor-source-pane > header,
+.markdown-editor-inspector-panel > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.markdown-editor-inspector-panel h3,
+.markdown-editor-inspector-panel p {
+    margin: 0;
+}
+
+.markdown-editor-sidebar-tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 4px;
+    background: var(--sr-surface-muted, var(--color-default-50));
+    border: 1px solid var(--sr-border-soft, var(--color-default-100));
+    border-radius: 12px;
+}
+
+.markdown-editor-sidebar-tabs .btn {
+    justify-content: center;
+    white-space: nowrap;
+    border-color: transparent;
+}
+
+.markdown-editor-sidebar-tabs .btn.active {
+    color: var(--sr-info, var(--color-primary-700));
+    background: var(--sr-surface, var(--color-white));
+    border-color: var(--sr-border, var(--color-default-200));
+}
+
+.markdown-editor-live-surface {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--sr-surface, var(--color-white));
+    border: 1px solid var(--sr-border, var(--color-default-200));
+    border-radius: 16px;
+}
+
+.markdown-editor-live-surface[data-view-mode="editor"],
+.markdown-editor-live-surface[data-view-mode="preview"] {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.markdown-editor-live-surface[data-view-mode="editor"] .markdown-editor-render-pane,
+.markdown-editor-live-surface[data-view-mode="preview"] .markdown-editor-source-pane {
+    display: none;
+}
+
+.markdown-editor-source-pane,
+.markdown-editor-render-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.markdown-editor-source-pane {
+    border-right: 1px solid var(--sr-border, var(--color-default-200));
+}
+
+.markdown-editor-live-surface[data-view-mode="editor"] .markdown-editor-source-pane,
+.markdown-editor-live-surface[data-view-mode="preview"] .markdown-editor-render-pane {
+    border-right: 0;
+}
+
+.markdown-editor-source-pane > header,
+.markdown-editor-render-pane > header {
+    min-height: 46px;
+    padding: 10px 16px;
+    color: var(--sr-muted-strong, var(--sr-text, var(--color-default-800)));
+    background: var(--sr-surface-muted, var(--color-default-50));
+    border-bottom: 1px solid var(--sr-border-soft, var(--color-default-100));
+}
+
+.markdown-editor-render-pane > header .form-help {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.markdown-editor-pane-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.markdown-editor-pane-toggle,
+.markdown-editor-scheme-toggle {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+}
+
+.markdown-editor-pane-toggle .sr-icon,
+.markdown-editor-scheme-toggle .sr-icon {
+    font-size: 18px;
+}
+
+.markdown-editor-render-pane > header :is(.markdown-editor-pane-toggle, .markdown-editor-scheme-toggle) {
+    color: var(--sr-muted-strong);
+    background: transparent;
+    border-color: var(--sr-border);
+}
+
+.markdown-editor-render-pane > header .markdown-editor-pane-toggle.active,
+.markdown-editor-render-pane > header .markdown-editor-scheme-toggle[aria-pressed="true"] {
+    color: var(--sr-info);
+    background: var(--sr-surface);
+}
+
+.markdown-editor-source {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding: 24px;
+    resize: none;
+    color: var(--sr-text, var(--color-default-900));
+    background: var(--sr-surface, var(--color-white));
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    tab-size: 4;
+    white-space: pre-wrap;
+}
+
+.markdown-editor-source:focus {
+    box-shadow: inset 0 0 0 2px var(--sr-info, var(--color-primary-600));
+}
+
+.markdown-editor-render-pane {
+    color-scheme: light;
+    --color-body-color: #20242a;
+    --color-card: #fff;
+    --color-default-50: #fafbfd;
+    --color-default-100: #f6f7fb;
+    --color-default-200: #eef2f7;
+    --color-default-300: #edf2f9;
+    --color-default-600: #47505c;
+    --color-default-700: #303741;
+    --color-info: #1aa0e8;
+    --color-success: #6fcd1f;
+    --color-warning: #ff8f1f;
+    --color-danger: #f43f5e;
+    --text-muted: var(--color-default-600);
+    --sr-text: var(--color-body-color);
+    --sr-muted: var(--text-muted);
+    --sr-muted-strong: var(--color-default-700);
+    --sr-surface: var(--color-card);
+    --sr-surface-soft: var(--color-default-50);
+    --sr-surface-muted: var(--color-default-100);
+    --sr-border: var(--color-default-300);
+    --sr-border-soft: var(--color-default-200);
+    --sr-info: var(--color-info);
+    --sr-success: var(--color-success);
+    --sr-warning: var(--color-warning);
+    --sr-danger: var(--color-danger);
+    color: var(--sr-text);
+    background: var(--sr-surface);
+}
+
+.markdown-editor-render-pane[data-color-scheme="dark"] {
+    color-scheme: dark;
+    --color-body-color: #aab8c5;
+    --color-card: #1e1f27;
+    --color-default-50: #22232c;
+    --color-default-100: #272832;
+    --color-default-200: var(--color-zinc-800);
+    --color-default-300: #293036;
+    --color-default-600: var(--color-zinc-400);
+    --color-default-700: var(--color-zinc-300);
+}
+
+.markdown-editor-render-pane > header {
+    color: var(--sr-muted-strong);
+    background: var(--sr-surface-muted);
+    border-color: var(--sr-border-soft);
+}
+
+.markdown-editor-render-stage {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.markdown-editor-render-canvas {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 32px;
+    overflow: auto;
+    color: var(--sr-text);
+    background: var(--sr-surface);
+}
+
+.markdown-editor-preview-status {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 24px;
+    color: var(--sr-muted-strong, var(--sr-text));
+    background: color-mix(in oklab, var(--sr-surface) 88%, transparent);
+    backdrop-filter: blur(2px);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 120ms ease, visibility 120ms ease;
+}
+
+.markdown-editor-preview-status:empty {
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.markdown-editor-preview-status-error {
+    color: var(--sr-danger, var(--color-danger));
+    background: color-mix(in oklab, var(--sr-danger, var(--color-danger)) 8%, var(--sr-surface));
+}
+
+.markdown-editor-render-canvas .markdown-editor-body * {
+    cursor: pointer;
+}
+
+.markdown-editor-render-canvas [data-markdown-style-selected] {
+    position: relative;
+    outline: 2px solid var(--sr-info);
+    outline-offset: 4px;
+}
+
+.markdown-editor-render-canvas [data-markdown-style-selected]::after {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 7px;
+    height: 7px;
+    background: var(--sr-info);
+    border: 2px solid var(--sr-surface);
+    border-radius: 50%;
+    content: "";
+}
+
+.markdown-editor-inspector {
+    height: 100%;
+    min-height: 0;
+    overflow: auto;
+    color: var(--sr-text, var(--color-default-900));
+    background: var(--sr-surface, var(--color-white));
+    border: 1px solid var(--sr-border, var(--color-default-200));
+    border-radius: 12px;
+}
+
+.markdown-editor-inspector-toolbar {
+    margin-bottom: 14px;
+}
+
+.markdown-editor-inspector-toolbar strong {
+    font-size: 18px;
+}
+
+.markdown-editor-sidebar-tabs {
+    margin-bottom: 18px;
+}
+
+.markdown-editor-inspector-panel[hidden] {
+    display: none !important;
+}
+
+.markdown-editor-target-picker .form-label,
+.markdown-editor-property .form-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 7px;
+}
+
+.markdown-editor-target-picker {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--sr-border-soft, var(--color-default-100));
+}
+
+.markdown-editor-target-picker .form-help {
+    margin-bottom: 0;
+}
+
+.markdown-editor-inspector-panel {
+    min-width: 0;
+}
+
+.markdown-editor-inspector-panel > header {
+    align-items: center;
+    min-height: 52px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--sr-border-soft, var(--color-default-100));
+}
+
+.markdown-editor-inspector-panel h3 {
+    font-size: 16px;
+}
+
+.markdown-editor-inspector-panel header code {
+    display: block;
+    max-width: 220px;
+    margin-top: 2px;
+    overflow: hidden;
+    color: var(--sr-muted, var(--color-default-600));
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.markdown-editor-inspector-panel > .form-help {
+    padding: 10px 14px;
+    margin: 0;
+    border-bottom: 1px solid var(--sr-border-soft, var(--color-default-100));
+}
+
+.markdown-editor-inheritance {
+    width: calc(100% - 28px);
+    justify-content: flex-start;
+    margin: 10px 14px;
+    color: var(--sr-info, var(--color-primary-700));
+    background: var(--sr-surface-muted, var(--color-default-50));
+}
+
+.markdown-editor-inspector-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 8px;
+}
+
+.markdown-editor-property {
+    min-width: 0;
+}
+
+.markdown-editor-property .form-label {
+    margin-bottom: 5px;
+    overflow: hidden;
+    color: var(--sr-muted, var(--color-default-600));
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.markdown-editor-inspector .markdown-editor-choice-property,
+.markdown-editor-inspector .markdown-editor-token-property {
+    grid-column: 1 / -1;
+}
+
+.markdown-editor-inspector .markdown-editor-control-pair {
+    display: block;
+}
+
+.markdown-editor-inspector .markdown-editor-control-pair > input[type="range"] {
+    display: none;
+}
+
+.markdown-editor-inspector :is(.form-input, .form-select) {
+    min-height: 34px;
+    color: var(--sr-text, var(--color-default-900));
+    background: var(--sr-surface-muted, var(--color-default-50));
+    border-color: var(--sr-border-soft, var(--color-default-200));
+    font-size: 12px;
+}
+
+.markdown-editor-number-field {
+    position: relative;
+    min-width: 0;
+}
+
+.markdown-editor-number-field .form-input {
+    width: 100%;
+    min-width: 0;
+    padding-right: 28px;
+    padding-left: 8px;
+}
+
+.markdown-editor-number-field small {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    color: var(--sr-muted, var(--color-default-500));
+    font-size: 10px;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.markdown-editor-property-group {
+    margin-top: 0;
+    border-top: 1px solid var(--sr-border-soft, var(--color-default-100));
+}
+
+.markdown-editor-property-group summary {
+    position: relative;
+    padding: 13px 38px 13px 14px;
+    color: var(--sr-muted-strong, var(--sr-text, var(--color-default-800)));
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.markdown-editor-property-group summary::-webkit-details-marker {
+    display: none;
+}
+
+.markdown-editor-property-group summary::after {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    color: var(--sr-muted, var(--color-default-500));
+    font-size: 18px;
+    font-weight: 400;
+    content: "+";
+    transform: translateY(-50%);
+}
+
+.markdown-editor-property-group[open] summary::after {
+    content: "−";
+}
+
+.markdown-editor-property-group > .markdown-editor-inspector-fields {
+    padding: 0 14px 14px;
+}
+
+.markdown-editor-box-group > .markdown-editor-inspector-fields {
+    gap: 10px 8px;
+}
+
+.markdown-editor-box-group .markdown-editor-control-pair {
+    display: block;
+}
+
+.markdown-editor-box-group .markdown-editor-control-pair > input[type="range"] {
+    display: none;
+}
+
+.markdown-editor-box-group .markdown-editor-choice-property,
+.markdown-editor-box-group .markdown-editor-token-property {
+    grid-column: 1 / -1;
+}
+
+.markdown-editor-stylesheet {
+    min-height: 58vh;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    line-height: 1.55;
+    tab-size: 4;
+}
+
+.markdown-editor-css-preview-status {
+    min-height: 1.4em;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.markdown-editor-inspector-actions {
+    position: sticky;
+    bottom: -18px;
+    z-index: 3;
+    padding: 16px 0 18px;
+    margin-top: 12px;
+    background: var(--sr-surface, var(--color-white));
+    border-top: 1px solid var(--sr-border-soft, var(--color-default-100));
+}
+
+.markdown-editor-inspector-actions .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+.markdown-editor-page-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+}
+
+.markdown-editor-submit-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+
+.markdown-editor-submit-mode {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.markdown-editor-submit-mode-label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+}
+
+.markdown-editor-submit-mode .btn-group .btn {
+    min-width: 64px;
+    justify-content: center;
+}
+
+.markdown-editor-css-modal {
+    color: var(--sr-text, var(--color-default-900));
+    background: var(--sr-surface, var(--color-card, var(--color-white)));
+    border-color: var(--sr-border, var(--color-default-300));
+}
+
+#markdown_editor_css_modal.overlay-closed {
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#markdown_editor_css_modal:is(.overlay-open, .open).overlay-closed {
+    display: block !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.markdown-editor-css-modal > .modal-header {
+    gap: 20px;
+    border-color: var(--sr-border, var(--color-default-300));
+}
+
+.markdown-editor-css-modal > .modal-header .modal-title {
+    margin: 0;
+}
+
+.markdown-editor-css-modal-body {
+    display: flex;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    color: var(--sr-text, var(--color-default-900));
+    background: var(--sr-surface, var(--color-card, var(--color-white)));
+}
+
+.markdown-editor-css-modal-body > .markdown-editor-stylesheet {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    padding: 18px;
+    resize: none;
+    border: 0;
+    border-radius: 0;
+}
+
+@media (max-width: 1180px) {
+    .markdown-editor-workbench {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+    }
+
+    .markdown-editor-live-surface {
+        min-height: 68vh;
+    }
+
+    .markdown-editor-inspector {
+        height: auto;
+        margin-top: 14px;
+    }
+}
+
+@media (max-width: 820px) {
+    .markdown-editor-live-surface[data-view-mode="split"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .markdown-editor-live-surface[data-view-mode="split"] .markdown-editor-source-pane {
+        min-height: 42vh;
+        border-right: 0;
+        border-bottom: 1px solid var(--sr-border, var(--color-default-200));
+    }
+
+    .markdown-editor-live-surface[data-view-mode="split"] .markdown-editor-render-pane {
+        min-height: 52vh;
+    }
+
+    .markdown-editor-page-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .markdown-editor-submit-actions {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .markdown-editor-css-modal > .modal-header {
+        align-items: flex-start;
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .markdown-editor-render-canvas {
+        padding: 24px;
+    }
+}

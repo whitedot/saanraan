@@ -1,0 +1,75 @@
+.admin-page-notification-list .admin-notification-search-grid{grid-template-columns:max-content minmax(14rem,1fr);align-items:end;justify-content:stretch;width:100%}
+.admin-page-notification-list .admin-notification-filter .filtering-field{min-width:0}
+.admin-page-notification-list .admin-notification-filter .filtering-submit{justify-content:center;width:auto}
+.admin-page-notification-list .admin-notification-table{table-layout:auto}
+.admin-page-notification-list .admin-notification-table th,.admin-page-notification-list .admin-notification-table td{overflow:hidden;text-overflow:ellipsis}
+.admin-page-notification-list .admin-notification-table .notification-select-cell{padding-inline:calc(var(--spacing) * 3);text-align:center;white-space:nowrap;width:1%}
+.admin-page-notification-list .admin-notification-table .admin-table-actions-cell{min-width:0;overflow:visible;width:1%}
+.admin-page-notification-list .admin-notification-table th:nth-child(3),.admin-page-notification-list .admin-notification-table th:nth-child(4),.admin-page-notification-list .admin-notification-table th:nth-child(5),.admin-page-notification-list .admin-notification-table th:nth-child(6){width:1%}
+.admin-page-notification-list .admin-notification-title-cell,.admin-page-notification-list .admin-notification-audience-cell,.admin-page-notification-list .admin-notification-date-cell{overflow:hidden;text-overflow:ellipsis}
+.admin-page-notification-list .admin-notification-title-cell{overflow-wrap:anywhere}
+.admin-page-notification-list .admin-notification-audience-cell,.admin-page-notification-list .admin-notification-date-cell{white-space:nowrap}
+.admin-page-notification-list .admin-notification-table .admin-row-actions{gap:.5rem}
+.admin-page-notification-list .admin-notification-table td form{align-items:center;gap:.5rem;display:flex;margin:0}
+.admin-page-notification-delivery-list .admin-notification-delivery-search-grid{grid-template-columns:max-content minmax(14rem,1fr);align-items:end;justify-content:stretch;width:100%}
+.admin-page-notification-delivery-list .admin-notification-delivery-filter .filtering-field{min-width:0}
+.admin-page-notification-delivery-list .admin-notification-delivery-filter .filtering-submit{justify-content:center;width:auto}
+.admin-page-notification-delivery-list .admin-notification-delivery-table{table-layout:auto}
+.admin-page-notification-delivery-list .admin-notification-delivery-table th,.admin-page-notification-delivery-list .admin-notification-delivery-table td{overflow:hidden;text-overflow:ellipsis}
+.admin-page-notification-delivery-list .admin-notification-delivery-table .admin-table-actions-cell{min-width:10rem;overflow:visible}
+.admin-page-notification-delivery-list .admin-notification-delivery-table th:nth-child(2),.admin-page-notification-delivery-list .admin-notification-delivery-table th:nth-child(3),.admin-page-notification-delivery-list .admin-notification-delivery-table th:nth-child(4),.admin-page-notification-delivery-list .admin-notification-delivery-table th:nth-child(5),.admin-page-notification-delivery-list .admin-notification-delivery-table th:nth-child(6){width:1%}
+.admin-page-notification-delivery-list .admin-notification-delivery-title-cell,.admin-page-notification-delivery-list .admin-notification-delivery-recipient-cell,.admin-page-notification-delivery-list .admin-notification-delivery-date-cell{overflow:hidden;text-overflow:ellipsis}
+.admin-page-notification-delivery-list .admin-notification-delivery-date-cell{white-space:nowrap}
+.admin-page-notification-delivery-list .admin-notification-delivery-table .admin-row-actions{gap:.5rem}
+.admin-page-notification-delivery-list .admin-notification-delivery-table td form{align-items:center;gap:.5rem;display:flex;margin:0}
+.admin-page-notification-event-templates .admin-delivery-template-variable-list,
+.admin-page-notification-event-templates .notification-template-variable-list{width:100%}
+.admin-page-notification-event-templates .admin-delivery-template-variable-list .badge-list-item,
+.admin-page-notification-event-templates .notification-template-variable-list .badge-list-item{max-width:100%}
+.admin-page-notification-event-templates .admin-delivery-template-variable-list,
+.admin-page-notification-event-templates .notification-template-variable-list{margin-top:calc(var(--spacing) * 1.5)}
+.admin-page-notification-event-templates .admin-delivery-template-variable-button,
+.admin-page-notification-event-templates .notification-template-variable-button{cursor:pointer;font:inherit;text-align:left}
+.admin-page-notification-event-templates .admin-delivery-template-variable-button:focus-visible,
+.admin-page-notification-event-templates .notification-template-variable-button:focus-visible{box-shadow:0 0 0 3px color-mix(in oklab,var(--color-primary) 16%,transparent);outline:none}
+@media (hover:hover){.admin-page-notification-event-templates .admin-delivery-template-variable-button:hover,.admin-page-notification-event-templates .notification-template-variable-button:hover{filter:saturate(1.06) brightness(.98)}}
+.admin-page-notification-event-templates .admin-notification-template-bulk-form{margin:0}
+.admin-page-notification-event-templates .admin-notification-template-bulk-form .form-check{margin:0}
+.admin-page-notification-event-templates .admin-notification-template-table{table-layout:auto}
+.admin-page-notification-event-templates .admin-notification-template-status-cell,
+.admin-page-notification-event-templates .admin-notification-template-table .admin-table-actions-cell{width:1%;white-space:nowrap}
+.admin-page-notification-event-templates .admin-notification-template-table .admin-table-actions-cell{min-width:0;text-align:center}
+.admin-page-notification-event-templates .admin-notification-template-table .admin-row-actions{justify-content:center}
+.admin-page-notification-event-templates .admin-notification-template-label-cell{min-width:10rem}
+.admin-page-notification-event-templates .admin-notification-template-title-cell{min-width:16rem;overflow-wrap:anywhere;width:auto}
+.admin-page-notification-event-templates td.admin-notification-template-title-cell{white-space:normal}
+.admin-page-notification-event-templates .admin-notification-template-channel-cell{min-width:20rem;white-space:normal;width:34%}
+.admin-page-notification-event-templates .admin-notification-template-channel-cell .badge-list{gap:.35rem}
+@media (max-width:1023px){.admin-page-notification-list .admin-notification-search-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.admin-page-notification-list .admin-notification-filter-keyword,.admin-page-notification-list .admin-notification-filter .filtering-submit{grid-column:1 / -1}.admin-page-notification-list .admin-notification-filter .filtering-submit{width:100%}}
+@media (max-width:767px){.admin-page-notification-list .admin-notification-search-grid{grid-template-columns:1fr}.admin-page-notification-list .admin-notification-filter-keyword,.admin-page-notification-list .admin-notification-filter .filtering-submit{grid-column:auto}}
+@media (max-width:767px){.admin-page-notification-list .admin-notification-table :is(th,td):nth-child(2),.admin-page-notification-list .admin-notification-table :is(th,td):nth-child(4){display:none}}
+@media (max-width:1023px){.admin-page-notification-delivery-list .admin-notification-delivery-search-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.admin-page-notification-delivery-list .admin-notification-delivery-filter-keyword,.admin-page-notification-delivery-list .admin-notification-delivery-filter .filtering-submit{grid-column:1 / -1}.admin-page-notification-delivery-list .admin-notification-delivery-filter .filtering-submit{width:100%}}
+@media (max-width:767px){.admin-page-notification-delivery-list .admin-notification-delivery-search-grid{grid-template-columns:1fr}.admin-page-notification-delivery-list .admin-notification-delivery-filter-keyword,.admin-page-notification-delivery-list .admin-notification-delivery-filter .filtering-submit{grid-column:auto}}
+@media (max-width:767px){.admin-page-notification-delivery-list .admin-notification-delivery-table :is(th,td):nth-child(2),.admin-page-notification-delivery-list .admin-notification-delivery-table :is(th,td):nth-child(5){display:none}}
+.admin-page-admin-notifications .admin-notification-search-grid{grid-template-columns:max-content minmax(14rem,1fr);align-items:end;justify-content:stretch;width:100%}
+.admin-page-admin-notifications .admin-notification-filter .filtering-field{min-width:0}
+.admin-page-admin-notifications .admin-notification-filter .filtering-submit{justify-content:center;width:auto}
+.admin-page-admin-notifications .admin-notification-table{table-layout:auto}
+.admin-page-admin-notifications .admin-notification-table th,.admin-page-admin-notifications .admin-notification-table td{vertical-align:middle;word-break:keep-all}
+.admin-page-admin-notifications .admin-notification-table th{white-space:nowrap}
+.admin-page-admin-notifications .admin-notification-select-cell{padding-inline:calc(var(--spacing) * 3);text-align:center;white-space:nowrap;width:1%}
+.admin-page-admin-notifications .admin-notification-status-head,.admin-page-admin-notifications .admin-notification-status-cell{width:5.5rem}
+.admin-page-admin-notifications .admin-notification-severity-head,.admin-page-admin-notifications .admin-notification-severity-cell{width:5.5rem}
+.admin-page-admin-notifications .admin-notification-source-head,.admin-page-admin-notifications .admin-notification-source-cell{width:12rem}
+.admin-page-admin-notifications .admin-notification-time-head,.admin-page-admin-notifications .admin-notification-time-cell{width:7rem}
+.admin-page-admin-notifications .admin-notification-read-head,.admin-page-admin-notifications .admin-notification-read-cell{width:6rem}
+.admin-page-admin-notifications .admin-notification-actions-head,.admin-page-admin-notifications .admin-table-actions-cell{min-width:11rem;width:1%}
+.admin-page-admin-notifications .admin-notification-message-cell{white-space:normal;overflow-wrap:anywhere}
+.admin-page-admin-notifications .admin-notification-message-cell strong{display:inline-block;margin-bottom:.15rem}
+.admin-page-admin-notifications .admin-notification-source-cell{white-space:normal;overflow-wrap:anywhere}
+.admin-page-admin-notifications .admin-notification-table .admin-table-actions-cell{overflow:visible;white-space:nowrap}
+.admin-page-admin-notifications .admin-notification-table .admin-row-actions .btn{justify-content:center;min-width:3.6rem}
+.admin-page-admin-notifications .admin-notification-table .admin-row-actions .btn-icon{min-width:calc(var(--spacing) * 7.5)}
+.admin-page-admin-notifications .admin-notification-table td form{align-items:center;display:flex;margin:0}
+@media (max-width:1023px){.admin-page-admin-notifications .admin-notification-search-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.admin-page-admin-notifications .admin-notification-filter-keyword,.admin-page-admin-notifications .admin-notification-filter .filtering-submit{grid-column:1 / -1}.admin-page-admin-notifications .admin-notification-filter .filtering-submit{width:100%}}
+@media (max-width:767px){.admin-page-admin-notifications .admin-notification-search-grid{grid-template-columns:1fr}.admin-page-admin-notifications .admin-notification-filter-keyword,.admin-page-admin-notifications .admin-notification-filter .filtering-submit{grid-column:auto}.admin-page-admin-notifications .admin-notification-table :is(th,td):nth-child(3),.admin-page-admin-notifications .admin-notification-table :is(th,td):nth-child(5),.admin-page-admin-notifications .admin-notification-table :is(th,td):nth-child(7){display:none}.admin-page-admin-notifications .admin-notification-status-head,.admin-page-admin-notifications .admin-notification-status-cell{width:4.75rem}.admin-page-admin-notifications .admin-notification-time-head,.admin-page-admin-notifications .admin-notification-time-cell{width:5.75rem}}

@@ -1,0 +1,203 @@
+
+.admin-content-list .admin-content-search-grid{grid-template-columns:minmax(0,1fr);align-items:stretch;justify-content:stretch;width:100%}
+.admin-content-list .admin-content-list-summary{align-items:center;border-bottom:1px solid var(--color-default-200);display:flex;gap:calc(var(--spacing) * 2);justify-content:space-between;padding:0 calc(var(--spacing) * 4)}
+.admin-content-list .admin-content-list-summary .admin-list-summary{border-bottom:0;flex:1 1 auto;padding-left:0;padding-right:0}
+.admin-content-list .admin-content-sort-reset{flex:0 0 auto}
+.admin-content-list .admin-sort-header{align-items:center;display:flex;flex-wrap:nowrap;gap:calc(var(--spacing) * 1.5);white-space:nowrap}
+.admin-content-list .admin-sort-label{font-weight:inherit}
+.admin-content-list .admin-sort-button-group{display:inline-flex;flex:0 0 auto}
+.admin-content-list .admin-sort-button{min-height:calc(var(--spacing) * 6);min-width:calc(var(--spacing) * 6);padding:calc(var(--spacing) * .75)}
+.admin-content-list .admin-sort-button .material-symbols-outlined{font-size:var(--text-sm);line-height:1}
+.admin-content-list .admin-content-table{table-layout:auto}
+.admin-content-list .admin-content-table th,.admin-content-list .admin-content-table td{overflow:hidden;text-overflow:ellipsis}
+.admin-content-list .admin-content-table .admin-table-actions-cell{overflow:visible}
+.admin-content-list .admin-content-table .admin-table-actions-cell{min-width:12rem}
+.admin-content-list .admin-content-table th:nth-child(2),.admin-content-list .admin-content-table th:nth-child(3),.admin-content-list .admin-content-table th:nth-child(4),.admin-content-list .admin-content-table th:nth-child(6),.admin-content-list .admin-content-table th:nth-child(7),.admin-content-list .admin-content-table th:nth-child(8),.admin-content-list .admin-content-table th:nth-child(9){width:1%}
+.admin-content-list .admin-content-title-cell,.admin-content-list .admin-content-slug-cell,.admin-content-list .admin-content-date-cell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-content-list .admin-content-date-cell{overflow:visible}
+.admin-content-list .admin-content-table .admin-row-actions{gap:.5rem}
+.admin-content-group-list .admin-content-group-search-grid:not(.admin-content-filter-stack){align-items:end;display:grid;grid-template-columns:max-content max-content minmax(14rem,1fr) max-content;justify-content:stretch;width:100%;max-width:100%}
+.admin-content-group-list .admin-content-group-table{table-layout:auto}
+.admin-content-group-list .admin-content-group-table th,.admin-content-group-list .admin-content-group-table td{overflow:hidden;text-overflow:ellipsis}
+.admin-content-group-list .admin-content-group-table .admin-table-actions-cell{overflow:visible}
+.admin-content-group-list .admin-content-group-table th:nth-child(2),.admin-content-group-list .admin-content-group-table th:nth-child(3),.admin-content-group-list .admin-content-group-table th:nth-child(4),.admin-content-group-list .admin-content-group-table th:nth-child(5),.admin-content-group-list .admin-content-group-table th:nth-child(6),.admin-content-group-list .admin-content-group-table th:nth-child(7){width:1%}
+.admin-content-series-list .admin-content-series-search-grid:not(.admin-content-filter-stack){align-items:end;display:grid;grid-template-columns:max-content max-content max-content minmax(14rem,1fr) max-content;justify-content:stretch;width:100%;max-width:100%}
+.admin-content-series-list .admin-content-series-table{table-layout:auto}
+.admin-content-series-list .admin-content-series-table th,.admin-content-series-list .admin-content-series-table td{overflow:hidden;text-overflow:ellipsis}
+.admin-content-series-list .admin-content-series-table .admin-table-actions-cell{overflow:visible}
+.admin-content-series-list .admin-content-series-table th:nth-child(1),.admin-content-series-list .admin-content-series-table th:nth-child(3),.admin-content-series-list .admin-content-series-table th:nth-child(4),.admin-content-series-list .admin-content-series-table th:nth-child(5),.admin-content-series-list .admin-content-series-table th:nth-child(6),.admin-content-series-list .admin-content-series-table th:nth-child(7){width:1%}
+.admin-content-series-list .admin-content-series-title-cell{min-width:18rem}
+.admin-content-series-list .admin-content-series-sort-input{width:6rem}
+.admin-content-series-list .admin-content-series-date-cell{white-space:nowrap;overflow:visible}
+.admin-content-download-files .admin-content-download-file-filter,.admin-content-file-downloads .admin-content-file-download-filter{max-width:100%;width:100%}
+.admin-content-download-files .admin-content-download-file-filter.filtering-plain>.admin-content-download-file-search-grid{align-items:end;grid-template-columns:max-content minmax(14rem,1fr) max-content;justify-content:stretch;width:100%}
+.admin-content-download-files .admin-content-download-file-search-grid>.filtering-field{min-width:0}
+.admin-content-download-files .admin-content-download-file-filter-keyword,.admin-content-download-files .admin-content-download-file-filter-keyword .filtering-input{width:100%}
+.admin-content-file-downloads .admin-content-file-download-search-grid{align-items:stretch;grid-template-columns:minmax(0,1fr);justify-content:stretch;width:100%;max-width:100%}
+.admin-content-file-downloads .admin-content-file-download-detail-stack{align-items:stretch;display:grid;gap:calc(var(--spacing) * 3);grid-template-columns:minmax(0,1fr)}
+.admin-content-asset-policy-sets .admin-content-asset-policy-set-search-grid{grid-template-columns:max-content max-content minmax(14rem,1fr) max-content;align-items:end;justify-content:stretch;width:100%}
+.admin-content-asset-policy-sets .admin-content-asset-policy-set-filter-keyword{width:100%}
+.admin-content-list .filtering-card>.filtering-fields{align-items:end;display:grid;grid-template-columns:max-content minmax(14rem,1fr);width:100%}
+.admin-content-group-list .filtering-card>.filtering-fields{align-items:end;display:grid;grid-template-columns:max-content minmax(14rem,1fr);width:100%}
+.admin-content-series-list .filtering-card>.filtering-fields{align-items:end;display:grid;grid-template-columns:max-content minmax(14rem,1fr);width:100%}
+.admin-content-file-downloads .filtering-card>.filtering-fields{align-items:end;display:grid;grid-template-columns:max-content max-content minmax(14rem,1fr);width:100%}
+.admin-content-asset-policy-sets .filtering-card>.filtering-fields{align-items:end;display:grid;grid-template-columns:max-content minmax(14rem,1fr);width:100%}
+.admin-content-list .filtering-card>.filtering-fields>.filtering-field,
+.admin-content-group-list .filtering-card>.filtering-fields>.filtering-field,
+.admin-content-series-list .filtering-card>.filtering-fields>.filtering-field,
+.admin-content-file-downloads .filtering-card>.filtering-fields>.filtering-field,
+.admin-content-asset-policy-sets .filtering-card>.filtering-fields>.filtering-field{min-width:0}
+.admin-content-list .filtering-card>.filtering-fields>.filtering-field-fill,
+.admin-content-group-list .filtering-card>.filtering-fields>.filtering-field-fill,
+.admin-content-series-list .filtering-card>.filtering-fields>.filtering-field-fill,
+.admin-content-file-downloads .filtering-card>.filtering-fields>.filtering-field-fill,
+.admin-content-asset-policy-sets .filtering-card>.filtering-fields>.filtering-field-fill{width:100%}
+.admin-content-list .filtering-card>.filtering-fields>.filtering-field-fill .filtering-input,
+.admin-content-group-list .filtering-card>.filtering-fields>.filtering-field-fill .filtering-input,
+.admin-content-series-list .filtering-card>.filtering-fields>.filtering-field-fill .filtering-input,
+.admin-content-file-downloads .filtering-card>.filtering-fields>.filtering-field-fill .filtering-input,
+.admin-content-asset-policy-sets .filtering-card>.filtering-fields>.filtering-field-fill .filtering-input{width:100%}
+.admin-content-download-files .filtering-submit,.admin-content-file-downloads .filtering-submit{justify-content:center;width:auto}
+.admin-content-file-charge-control{width:100%}
+.admin-content-file-charge-main{align-items:flex-start;display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5);width:100%}
+.admin-content-file-charge-main>.form-check{min-height:calc(var(--spacing) * 9)}
+.admin-content-file-charge-assets>.admin-check-list{margin-top:0}
+.admin-content-file-charge-amount{width:8rem}
+.admin-content-file-charge-policy{width:10rem}
+.admin-content-file-charge-control>.form-help{margin-top:calc(var(--spacing) * 1.5)}
+.admin-content-cover-preview{border:1px solid var(--color-border);display:flex;min-height:9rem;max-width:18rem;overflow:hidden;width:100%}
+.admin-content-cover-preview-image{aspect-ratio:16/9;display:block;object-fit:cover;width:100%}
+.admin-content-cover-inputs{display:grid;gap:calc(var(--spacing) * 2.5);width:100%}
+.admin-content-cover-input-row{display:grid;gap:calc(var(--spacing) * 1.25);width:100%}
+.admin-content-cover-delete{margin-top:calc(var(--spacing) * 1)}
+.admin-content-url-link-switches{align-items:center;display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 2) calc(var(--spacing) * 5)}
+@media (max-width:1023px){
+    .admin-content-group-list .admin-content-group-search-grid:not(.admin-content-filter-stack),.admin-content-series-list .admin-content-series-search-grid:not(.admin-content-filter-stack){grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
+    .admin-content-download-files .admin-content-download-file-filter.filtering-plain>.admin-content-download-file-search-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
+    .admin-content-download-files .admin-content-download-file-filter .filtering-submit{grid-column:1 / -1;width:100%}
+    .admin-content-asset-policy-sets .admin-content-asset-policy-set-search-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .admin-content-download-files .admin-content-download-file-filter,.admin-content-download-files .admin-content-download-file-search-grid,.admin-content-file-downloads .admin-content-file-download-filter,.admin-content-file-downloads .admin-content-file-download-search-grid{width:100%}
+    .admin-content-list .filtering-card>.filtering-fields,
+    .admin-content-group-list .filtering-card>.filtering-fields,
+    .admin-content-series-list .filtering-card>.filtering-fields,
+    .admin-content-file-downloads .filtering-card>.filtering-fields,
+    .admin-content-asset-policy-sets .filtering-card>.filtering-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+@media (max-width:767px){
+    .admin-content-group-list .admin-content-group-search-grid,.admin-content-series-list .admin-content-series-search-grid,.admin-content-file-downloads .admin-content-file-download-search-grid{grid-template-columns:1fr}
+    .admin-content-download-files .admin-content-download-file-filter.filtering-plain>.admin-content-download-file-search-grid{grid-template-columns:1fr}
+    .admin-content-asset-policy-sets .admin-content-asset-policy-set-search-grid{grid-template-columns:1fr}
+    .admin-content-download-files .admin-content-download-file-filter .filtering-submit{grid-column:auto}
+    .admin-content-list .filtering-card>.filtering-fields,
+    .admin-content-group-list .filtering-card>.filtering-fields,
+    .admin-content-series-list .filtering-card>.filtering-fields,
+    .admin-content-file-downloads .filtering-card>.filtering-fields,
+    .admin-content-asset-policy-sets .filtering-card>.filtering-fields{grid-template-columns:1fr}
+    .admin-content-list .admin-content-table :is(th,td):nth-child(2),
+    .admin-content-list .admin-content-table :is(th,td):nth-child(3),
+    .admin-content-list .admin-content-table :is(th,td):nth-child(5),
+    .admin-content-list .admin-content-table :is(th,td):nth-child(6),
+    .admin-content-list .admin-content-table :is(th,td):nth-child(7),
+    .admin-content-list .admin-content-table :is(th,td):nth-child(8){display:none}
+    .admin-content-group-list .admin-content-group-table :is(th,td):nth-child(2),
+    .admin-content-group-list .admin-content-group-table :is(th,td):nth-child(4),
+    .admin-content-group-list .admin-content-group-table :is(th,td):nth-child(5),
+    .admin-content-group-list .admin-content-group-table :is(th,td):nth-child(6){display:none}
+    .admin-content-series-list .admin-content-series-table :is(th,td):nth-child(4),
+    .admin-content-series-list .admin-content-series-table :is(th,td):nth-child(5),
+    .admin-content-series-list .admin-content-series-table :is(th,td):nth-child(7){display:none}
+    .admin-content-file-charge-main{align-items:flex-start;flex-direction:column}
+}
+.admin-page-content-author-rewards .admin-content-author-reward-filter {
+    width: 100%;
+    max-width: 100%;
+}
+
+.admin-page-content-author-rewards .admin-content-author-reward-filter.filtering-plain > .admin-content-author-reward-search-grid {
+    align-items: end;
+    grid-template-columns: max-content minmax(14rem, 1fr) max-content;
+    justify-content: stretch;
+    width: 100%;
+}
+
+.admin-page-content-author-rewards .admin-content-author-reward-search-grid > .filtering-field,
+.admin-page-content-author-rewards .admin-content-author-reward-filter-keyword,
+.admin-page-content-author-rewards .admin-content-author-reward-filter-keyword .filtering-input {
+    min-width: 0;
+    width: 100%;
+}
+
+.admin-page-content-author-rewards .admin-content-author-reward-table {
+    table-layout: auto;
+    min-width: 68rem;
+}
+
+.admin-page-content-author-rewards .admin-content-author-reward-table th,
+.admin-page-content-author-rewards .admin-content-author-reward-table td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-page-content-author-rewards .admin-content-author-reward-table th:nth-child(1),
+.admin-page-content-author-rewards .admin-content-author-reward-table th:nth-child(2),
+.admin-page-content-author-rewards .admin-content-author-reward-table th:nth-child(5),
+.admin-page-content-author-rewards .admin-content-author-reward-table th:nth-child(8) {
+    width: 1%;
+}
+
+.admin-page-content-author-rewards .admin-content-author-reward-subject-cell,
+.admin-page-content-author-rewards .admin-content-author-reward-account-cell,
+.admin-page-content-author-rewards .admin-content-author-reward-transaction-cell {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-page-content-author-rewards .admin-content-author-reward-subject-cell {
+    min-width: 18rem;
+}
+
+.admin-page-content-author-rewards .admin-content-author-reward-subject-cell strong,
+.admin-page-content-author-rewards .admin-content-author-reward-account-cell strong,
+.admin-page-content-author-rewards .admin-content-author-reward-transaction-cell span,
+.admin-page-content-author-rewards .admin-content-author-reward-transaction-cell small {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-page-content-author-rewards .admin-content-author-reward-date-cell {
+    white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+    .admin-page-content-author-rewards .admin-content-author-reward-filter.filtering-plain > .admin-content-author-reward-search-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .admin-page-content-author-rewards .admin-content-author-reward-filter .filtering-submit {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    .admin-page-content-author-rewards .admin-content-author-reward-filter.filtering-plain > .admin-content-author-reward-search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page-content-author-rewards .admin-content-author-reward-filter .filtering-submit {
+        grid-column: auto;
+    }
+
+    .admin-page-content-author-rewards .admin-content-author-reward-table :is(th, td:not(.admin-empty-state)):nth-child(1),
+    .admin-page-content-author-rewards .admin-content-author-reward-table :is(th, td):nth-child(6),
+    .admin-page-content-author-rewards .admin-content-author-reward-table :is(th, td):nth-child(7) {
+        display: none;
+    }
+
+    .admin-page-content-author-rewards .admin-content-author-reward-subject-cell {
+        min-width: 14rem;
+    }
+}

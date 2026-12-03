@@ -1,0 +1,85 @@
+.admin-page-banner-list .admin-banner-search-grid {
+    align-items: end;
+    grid-template-columns: minmax(0, 10rem) minmax(0, 14rem) minmax(0, 10rem) minmax(14rem, 1fr) minmax(5rem, auto);
+    justify-content: stretch;
+    width: 100%;
+}
+
+.admin-page-banner-list .admin-banner-filter .filtering-field {
+    min-width: 0;
+}
+
+.admin-page-banner-list .admin-banner-filter .filtering-submit {
+    justify-content: center;
+    width: auto;
+}
+
+.admin-page-banner-list .admin-banner-table {
+    table-layout: auto;
+}
+
+.admin-page-banner-list .admin-banner-select-cell {
+    text-align: center;
+    width: 1%;
+}
+
+.admin-page-banner-list .admin-banner-table th,
+.admin-page-banner-list .admin-banner-table td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-page-banner-list .admin-banner-table .admin-table-actions-cell {
+    min-width: 10rem;
+    overflow: visible;
+}
+
+.admin-page-banner-list .admin-banner-title-cell,
+.admin-page-banner-list .admin-banner-date-cell {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-page-banner-list .admin-banner-table .admin-row-actions {
+    gap: .5rem;
+}
+
+.admin-page-banner-form .admin-banner-code-textarea {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    min-height: 12rem;
+}
+
+@media (max-width: 1023px) {
+    .admin-page-banner-list .admin-banner-search-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .admin-page-banner-list .admin-banner-filter-keyword,
+    .admin-page-banner-list .admin-banner-filter .filtering-submit {
+        grid-column: 1 / -1;
+    }
+
+    .admin-page-banner-list .admin-banner-filter .filtering-submit {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    .admin-page-banner-list .admin-banner-search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page-banner-list .admin-banner-filter-keyword,
+    .admin-page-banner-list .admin-banner-filter .filtering-submit {
+        grid-column: auto;
+    }
+
+    .admin-page-banner-list .admin-banner-table :is(th, td):nth-child(4),
+    .admin-page-banner-list .admin-banner-table :is(th, td):nth-child(5),
+    .admin-page-banner-list .admin-banner-table :is(th, td):nth-child(6),
+    .admin-page-banner-list .admin-banner-table :is(th, td):nth-child(8),
+    .admin-page-banner-list .admin-banner-table :is(th, td):nth-child(9) {
+        display: none;
+    }
+}

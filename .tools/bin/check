@@ -1,0 +1,100 @@
+#!/usr/bin/env sh
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)"
+cd "${ROOT}"
+
+if command -v php >/dev/null 2>&1; then
+    PHP_BIN="php"
+else
+    PHP_BIN="./.tools/bin/php"
+fi
+
+module_dirs() {
+    if [ -d modules ]; then
+        find modules -mindepth 1 -maxdepth 1 -type d
+    fi
+
+    if [ -d examples/sample_module ]; then
+        if [ -f examples/sample_module/module.php ]; then
+            printf '%s\n' examples/sample_module
+        else
+            find examples/sample_module -mindepth 1 -maxdepth 1 -type d
+        fi
+    fi
+}
+
+git diff --check
+
+find database modules examples -name '*.sql' -print0 \
+    | xargs -0 -n1 sh -c 'test -s "$1"' sh
+
+module_dirs \
+    | while IFS= read -r module_dir; do
+        test -f "${module_dir}/module.php" || continue
+        test -f "${module_dir}/install.sql"
+        if test -f "${module_dir}/admin-menu.php"; then
+            test -f "${module_dir}/paths.php"
+        fi
+    done
+
+module_dirs \
+    | while IFS= read -r module_dir; do
+        admin_menu="${module_dir}/admin-menu.php"
+        paths="${module_dir}/paths.php"
+        test -f "${admin_menu}" || continue
+
+        sed -n "s/.*'\''path'\''[[:space:]]*=>[[:space:]]*'\''\\(\\/admin\\/[^'\'']*\\)'\''.*/\\1/p" "${admin_menu}" \
+            | while IFS= read -r path; do
+                grep -Eq "'\''GET ${path}'\''[[:space:]]*=>" "${paths}" || {
+                    echo "Admin menu path is missing from ${paths}: ${path}" >&2
+                    exit 1
+                }
+            done
+    done
+
+echo "saanraan non-Docker checks completed."
+
+if [ "${PHP_BIN}" = "./.tools/bin/php" ]; then
+    if ! command -v docker >/dev/null 2>&1; then
+        echo "PHP or Docker is required for policy checks and PHP lint. Install PHP, Docker, or OrbStack, then rerun ./.tools/bin/check." >&2
+        exit 1
+    fi
+
+    if ! docker info >/dev/null 2>&1; then
+        echo "Docker is not running. Start Docker or OrbStack, or install PHP, then rerun ./.tools/bin/check." >&2
+        exit 1
+    fi
+fi
+
+"${PHP_BIN}" .tools/bin/check-retention-targets.php
+"${PHP_BIN}" .tools/bin/check-auth-runtime.php
+"${PHP_BIN}" .tools/bin/check-runtime-helpers.php
+"${PHP_BIN}" .tools/bin/check-storage-helpers.php
+"${PHP_BIN}" .tools/bin/check-output-helpers.php
+"${PHP_BIN}" .tools/bin/check-skin-theme-ui.php
+"${PHP_BIN}" .tools/bin/check-member-auth-policy.php
+"${PHP_BIN}" .tools/bin/check-admin-action-security.php
+"${PHP_BIN}" .tools/bin/check-admin-asset-limits.php
+"${PHP_BIN}" .tools/bin/check-asset-deadlock-retry.php
+"${PHP_BIN}" .tools/bin/check-asset-exchange-logs.php
+"${PHP_BIN}" .tools/bin/check-paid-download-delivery.php
+"${PHP_BIN}" .tools/bin/check-coupon-admin-validation.php
+"${PHP_BIN}" .tools/bin/check-content-scheduled-scope.php
+
+{
+    find . \
+        -path './.git' -prune -o \
+        -path './dist' -prune -o \
+        -name '*.php' -print0
+
+    find .tools/bin -maxdepth 1 -type f ! -name '*.php' -exec sh -c '
+        for file do
+            if head -n 2 "$file" | grep -Eq "<\\?php|^#!.*[[:space:]/]php([[:space:]]|$)"; then
+                printf "%s\\0" "$file"
+            fi
+        done
+    ' sh {} +
+} | xargs -0 -n1 "${PHP_BIN}" -l
+
+echo "saanraan checks completed."

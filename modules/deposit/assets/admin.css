@@ -1,0 +1,66 @@
+.admin-deposit-request-filter {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+}
+
+.filtering-form > .filtering-fields.admin-deposit-request-filter-grid {
+    align-items: end;
+    display: grid;
+    gap: calc(var(--spacing) * 3);
+    grid-template-columns: max-content max-content minmax(0, 1fr) auto;
+    justify-content: stretch;
+    width: 100%;
+}
+
+.admin-deposit-request-filter .filtering-field {
+    min-width: 0;
+    width: fit-content;
+}
+
+.admin-deposit-request-filter-status .filtering-toggle-group {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.admin-deposit-request-filter-field .filtering-input {
+    field-sizing: content;
+    min-width: 6rem;
+    width: fit-content;
+}
+
+.admin-deposit-request-filter.filtering-plain > .filtering-fields > .admin-deposit-request-filter-keyword.filtering-field {
+    min-width: 0;
+    width: 100%;
+}
+
+.admin-deposit-request-filter-keyword .filtering-input {
+    min-width: 0;
+    width: 100%;
+}
+
+.admin-deposit-request-filter .filtering-submit {
+    width: fit-content;
+}
+
+@media (max-width: 1023px) {
+    .admin-deposit-request-filter {
+        width: 100%;
+    }
+
+    .filtering-form > .filtering-fields.admin-deposit-request-filter-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .admin-deposit-request-filter .filtering-field,
+    .admin-deposit-request-filter .filtering-input,
+    .admin-deposit-request-filter .filtering-submit {
+        width: 100%;
+    }
+
+    .admin-deposit-request-filter-keyword .filtering-input {
+        min-width: 0;
+    }
+}
